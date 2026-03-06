@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Samuel Praise Nkechi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --terracotta: #C4603A;
+    --terracotta-light: #D4795A;
+    --terracotta-pale: #F2DDD5;
+    --cream: #FAF6F0;
+    --cream-dark: #F0E8DC;
+    --brown-dark: #2C1A10;
+    --brown-mid: #6B3F26;
+    --sand: #E8D5C0;
+    --white: #FFFDF9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cream);
+    color: var(--brown-dark);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.04em; color: var(--brown-dark); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem 4rem 4rem; position: relative; z-index: 1; }
+  .hero-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); border: 1px solid var(--terracotta); padding: 0.35rem 0.9rem; border-radius: 2rem; margin-bottom: 2rem; width: fit-content; animation: fadeUp 0.8s ease both; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5.5vw, 5.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; color: var(--brown-dark); animation: fadeUp 0.8s 0.1s ease both; }
+  .hero-name em { font-style: italic; color: var(--terracotta); }
+  .hero-bio { margin-top: 1.8rem; font-size: 1.05rem; line-height: 1.75; color: var(--brown-mid); max-width: 420px; font-weight: 300; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-cta { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-socials { margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.4s ease both; }
+
+  .btn-primary { background: var(--terracotta); color: var(--white); padding: 0.85rem 2rem; border-radius: 3rem; text-decoration: none; font-size: 0.88rem; letter-spacing: 0.06em; transition: background 0.25s, transform 0.2s; }
+  .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid var(--brown-dark); color: var(--brown-dark); padding: 0.85rem 2rem; border-radius: 3rem; text-decoration: none; font-size: 0.88rem; letter-spacing: 0.06em; transition: all 0.25s; }
+  .btn-outline:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
+  .btn-whatsapp { background: #25D366; color: #fff; padding: 0.85rem 2rem; border-radius: 3rem; text-decoration: none; font-size: 0.88rem; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.25s, transform 0.2s; }
+  .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+  .social-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--brown-mid); text-decoration: none; border: 1px solid var(--sand); padding: 0.4rem 0.9rem; border-radius: 2rem; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .hero-right { position: relative; background: var(--terracotta-pale); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: var(--terracotta); opacity: 0.12; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .hero-initials { font-family: 'Cormorant Garamond', serif; font-size: 10rem; font-weight: 300; color: var(--terracotta); opacity: 0.25; letter-spacing: -0.05em; line-height: 1; position: relative; z-index: 1; animation: fadeIn 1.2s ease both; }
+  .hero-exp-badge { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); background: var(--brown-dark); color: var(--cream); padding: 0.7rem 1.5rem; border-radius: 3rem; font-size: 0.8rem; letter-spacing: 0.08em; white-space: nowrap; z-index: 2; animation: fadeUp 1s 0.5s ease both; }
+  .hero-exp-badge strong { color: var(--terracotta-light); }
+
+  .about-strip { background: var(--brown-dark); color: var(--cream); padding: 2rem 4rem; display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; position: relative; z-index: 1; justify-content: center; }
+  .strip-stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+  .strip-stat strong { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--terracotta-light); }
+  .strip-stat span { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); opacity: 0.7; text-align: center; }
+  .strip-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.15); }
+
+  section { position: relative; z-index: 1; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-label { display: block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; color: var(--brown-dark); line-height: 1.1; }
+
+  .services { padding: 7rem 4rem; background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .service-card { background: var(--cream); border: 1px solid var(--sand); border-radius: 1rem; padding: 2.2rem; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--terracotta); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(196, 96, 58, 0.12); border-color: var(--terracotta-pale); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 0.7rem; }
+  .service-desc { font-size: 0.88rem; line-height: 1.75; color: var(--brown-mid); font-weight: 300; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
+  .tag { background: var(--terracotta-pale); color: var(--terracotta); font-size: 0.7rem; letter-spacing: 0.06em; padding: 0.28rem 0.75rem; border-radius: 2rem; font-weight: 500; }
+
+  .brands { padding: 5rem 4rem; background: var(--cream-dark); }
+  .brands-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .brand-pill { background: var(--white); border: 1px solid var(--sand); border-radius: 3rem; padding: 1rem 2rem; text-align: center; transition: all 0.25s; min-width: 200px; }
+  .brand-pill:hover { border-color: var(--terracotta); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(196,96,58,0.1); }
+  .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--brown-dark); display: block; }
+  .brand-niche { font-size: 0.7rem; color: var(--terracotta); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; display: block; }
+
+  .portfolio { padding: 7rem 4rem; background: var(--cream); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .portfolio-card { border-radius: 1rem; overflow: hidden; border: 1px solid var(--sand); background: var(--white); transition: transform 0.3s, box-shadow 0.3s; }
+  .portfolio-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(44, 26, 16, 0.1); }
+  .portfolio-card-header { padding: 1.8rem 1.8rem 1rem; border-bottom: 1px solid var(--cream-dark); }
+  .portfolio-type { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terracotta); font-weight: 500; margin-bottom: 0.5rem; display: block; }
+  .portfolio-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--brown-dark); line-height: 1.3; }
+  .portfolio-card-body { padding: 1rem 1.8rem 1.8rem; }
+  .portfolio-meta { font-size: 0.85rem; color: var(--brown-mid); font-weight: 300; line-height: 1.65; margin-bottom: 1rem; }
+  .portfolio-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  .portfolio-platform { font-size: 0.75rem; color: var(--terracotta); font-weight: 500; }
+  .portfolio-link { font-size: 0.75rem; color: var(--brown-mid); text-decoration: none; border: 1px solid var(--sand); padding: 0.3rem 0.8rem; border-radius: 2rem; transition: all 0.2s; }
+  .portfolio-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .ghost-badge { background: var(--sand); color: var(--brown-mid); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 2rem; font-weight: 500; }
+
+  .testimonials { padding: 7rem 4rem; background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .testimonial-card { background: var(--cream); border: 1px solid var(--sand); border-radius: 1rem; padding: 2rem; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(196,96,58,0.1); }
+  .testimonial-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: var(--terracotta); opacity: 0.25; line-height: 1; position: absolute; top: 1rem; left: 1.5rem; }
+  .testimonial-text { font-size: 0.9rem; line-height: 1.8; color: var(--brown-mid); font-weight: 300; font-style: italic; margin-top: 1.5rem; position: relative; z-index: 1; }
+  .stars { display: flex; gap: 0.2rem; margin-top: 1.2rem; margin-bottom: 0.6rem; }
+  .star { color: #F4A623; font-size: 1rem; }
+  .testimonial-author { font-size: 0.82rem; font-weight: 500; color: var(--brown-dark); }
+  .testimonial-role { font-size: 0.72rem; color: var(--terracotta); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.15rem; }
+
+  .rating-banner { background: var(--terracotta-pale); border: 1px solid var(--sand); border-radius: 1rem; padding: 2rem 2.5rem; max-width: 420px; margin: 3rem auto 0; text-align: center; }
+  .rating-number { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 600; color: var(--terracotta); line-height: 1; }
+  .rating-stars { display: flex; justify-content: center; gap: 0.3rem; margin: 0.5rem 0; }
+  .rating-label { font-size: 0.78rem; color: var(--brown-mid); letter-spacing: 0.05em; }
+
+  .quote-section { padding: 6rem 4rem; background: var(--terracotta); text-align: center; position: relative; overflow: hidden; }
+  .quote-section::before { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 30rem; color: rgba(255,255,255,0.06); position: absolute; top: -8rem; left: 50%; transform: translateX(-50%); line-height: 1; pointer-events: none; }
+  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; font-style: italic; color: var(--white); max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.5; position: relative; z-index: 1; }
+  .quote-author { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65); position: relative; z-index: 1; }
+
+  .contact { padding: 7rem 4rem; background: var(--cream); }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact-desc { font-size: 1rem; line-height: 1.8; color: var(--brown-mid); font-weight: 300; margin-bottom: 2.5rem; }
+  .contact-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
+  .contact-email-block { display: inline-flex; align-items: center; gap: 1rem; background: var(--white); border: 1.5px solid var(--sand); border-radius: 3rem; padding: 1rem 2rem; margin-bottom: 1.5rem; }
+  .contact-email-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--brown-dark); text-decoration: none; }
+  .contact-email-text:hover { color: var(--terracotta); }
+  .contact-socials { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .contact-note { font-size: 0.82rem; color: var(--brown-mid); opacity: 0.6; margin-top: 1.5rem; font-style: italic; }
+
+  footer { background: var(--brown-dark); color: rgba(250,246,240,0.5); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; position: relative; z-index: 1; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); font-weight: 600; letter-spacing: 0.04em; }
+  .footer-copy { font-size: 0.78rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.25; } }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-right { height: 220px; }
+    .hero-initials { font-size: 6rem; }
+    .about-strip { padding: 2rem 1.5rem; gap: 1.5rem; }
+    .strip-divider { display: none; }
+    .services, .portfolio, .testimonials, .brands, .contact { padding: 4rem 1.5rem; }
+    .quote-section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    .contact-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">S. Praise Nkechi</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#brands">Clients</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">✦ Available for hire · 4 Years Experience</span>
+    <h1 class="hero-name">Samuel<br><em>Praise</em><br>Nkechi</h1>
+    <p class="hero-bio">A Nigerian creative writer and social media strategist passionate about helping brands tell their stories — with words that move people and content that builds communities.</p>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="https://wa.me/2348108145738" target="_blank" class="btn-whatsapp">💬 WhatsApp Me</a>
+      <a href="#contact" class="btn-outline">Hire Me</a>
+    </div>
+    <div class="hero-socials">
+      <a href="https://www.facebook.com/sam.praise.9041" target="_blank" class="social-link">📘 Facebook</a>
+      <a href="https://www.linkedin.com/in/praise-samuel-a6417b24a" target="_blank" class="social-link">💼 LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-initials">SPN</div>
+    <div class="hero-exp-badge">✦ <strong>4+ Years</strong> Writing & SMM Experience</div>
+  </div>
+</section>
+
+<div class="about-strip">
+  <div class="strip-stat"><strong>50+</strong><span>Articles Written</span></div>
+  <div class="strip-divider"></div>
+  <div class="strip-stat"><strong>3</strong><span>Brands Served</span></div>
+  <div class="strip-divider"></div>
+  <div class="strip-stat"><strong>4 Yrs</strong><span>Experience</span></div>
+  <div class="strip-divider"></div>
+  <div class="strip-stat"><strong>5 ★</strong><span>Client Rating</span></div>
+  <div class="strip-divider"></div>
+  <div class="strip-stat"><strong>5</strong><span>Platforms Managed</span></div>
+</div>
+
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-label">What I offer</span>
+    <h2 class="section-title">Services Tailored<br><em style="font-style:italic; color:var(--terracotta)">for Your Brand</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✍🏾</span>
+      <h3 class="service-title">Content Writing</h3>
+      <p class="service-desc">Compelling, well-researched articles and blog posts that educate, engage, and keep readers coming back. From lifestyle and relationships to digital marketing, finance, AI, and tech — I write with clarity and purpose across all niches.</p>
+      <div class="service-tags">
+        <span class="tag">Blog Posts</span><span class="tag">Articles</span><span class="tag">Copywriting</span><span class="tag">Ghostwriting</span><span class="tag">All Niches</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <h3 class="service-title">Social Media Management</h3>
+      <p class="service-desc">Strategic, consistent, and engaging social media presence for your brand. From content calendars to captions and audience growth — I manage Facebook, Instagram, LinkedIn, X, and blog platforms professionally.</p>
+      <div class="service-tags">
+        <span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">LinkedIn</span><span class="tag">X (Twitter)</span><span class="tag">Content Calendar</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💬</span>
+      <h3 class="service-title">Community Management</h3>
+      <p class="service-desc">Building and nurturing engaged online communities where your audience feels heard and connected. I manage conversations, moderate discussions, and create a thriving space for your brand's community to grow.</p>
+      <div class="service-tags">
+        <span class="tag">WhatsApp Communities</span><span class="tag">Engagement</span><span class="tag">Moderation</span><span class="tag">Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brands" id="brands">
+  <div class="section-header">
+    <span class="section-label">Trusted by</span>
+    <h2 class="section-title">Brands I've<br><em style="font-style:italic; color:var(--terracotta)">Worked With</em></h2>
+  </div>
+  <div class="brands-row">
+    <div class="brand-pill">
+      <span class="brand-name">SmashNegativity</span>
+      <span class="brand-niche">Lifestyle · Relationships · Fashion · All Niches</span>
+    </div>
+    <div class="brand-pill">
+      <span class="brand-name">Xycimedia</span>
+      <span class="brand-niche">Digital Marketing · Finance</span>
+    </div>
+    <div class="brand-pill">
+      <span class="brand-name">Bridge180</span>
+      <span class="brand-niche">Tech · AI · Web Design · Branding</span>
+    </div>
+    <div class="brand-pill">
+      <span class="brand-name">MyLurah Community</span>
+      <span class="brand-niche">WhatsApp Community · Women's Health</span>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="section-header">
+    <span class="section-label">Selected Work</span>
+    <h2 class="section-title">Projects &<br><em style="font-style:italic; color:var(--terracotta)">Publications</em></h2>
+  </div>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">✍🏾 Blog Article</span>
+        <h3 class="portfolio-title">Why Scaling Without Systems Costs More</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">A strategic piece on why businesses that grow without solid systems end up losing more than they gain — and how to fix it.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 Bridge180</span>
+          <a href="https://bridge180.com/why-scaling-without-systems-costs-more/" target="_blank" class="portfolio-link">Read Article →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">✍🏾 Blog Article</span>
+        <h3 class="portfolio-title">Practical AI Use Cases for Growing Businesses</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">An accessible guide on how small and growing businesses can leverage AI tools to work smarter and scale faster.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 Bridge180</span>
+          <a href="https://bridge180.com/practical-ai-use-cases-for-growing-businesses/" target="_blank" class="portfolio-link">Read Article →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">✍🏾 Blog Article</span>
+        <h3 class="portfolio-title">Why User-Centered Design Drives Growth</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">Exploring how putting the user at the heart of design decisions leads to better products, stronger retention, and business growth.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 Bridge180</span>
+          <a href="https://bridge180.com/why-user-centered-design-drives-growth/" target="_blank" class="portfolio-link">Read Article →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">✍🏾 Blog Article</span>
+        <h3 class="portfolio-title">How to Choose the Right Tech Stack for Your Product</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">A practical breakdown helping founders and developers make smart, future-proof decisions when selecting their technology stack.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 Bridge180</span>
+          <a href="https://bridge180.com/how-to-choose-the-right-tech-stack-for-your-product/" target="_blank" class="portfolio-link">Read Article →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">✍🏾 Ghostwritten Content</span>
+        <h3 class="portfolio-title">50+ Articles Across All Niches</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">Over 50 ghostwritten articles covering relationships, fashion, lifestyle, cars, education, and more — consistently delivered with quality and on time since 2022.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 SmashNegativity Blog</span>
+          <span class="ghost-badge">Ghostwritten</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">📱 Social Media Management</span>
+        <h3 class="portfolio-title">Bridge180 — Full SMM</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">Managing content strategy, caption writing, posting schedule, and community engagement for Bridge180 across all social platforms.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 Active Client · Ongoing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-card-header">
+        <span class="portfolio-type">💬 Community Management</span>
+        <h3 class="portfolio-title">MyLurah WhatsApp Community</h3>
+      </div>
+      <div class="portfolio-card-body">
+        <p class="portfolio-meta">Managing and moderating a women's health community focused on menstrual wellness — fostering safe, supportive discussions and growing engagement organically.</p>
+        <div class="portfolio-footer">
+          <span class="portfolio-platform">📌 WhatsApp Community Manager</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <span class="section-label">Kind Words</span>
+    <h2 class="section-title">What Clients<br><em style="font-style:italic; color:var(--terracotta)">Say About Me</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-quote-mark">"</div>
+      <p class="testimonial-text">Praise is one of the most reliable writers we've worked with. Every article is well-researched, delivered on time, and requires minimal editing. She truly understands our brand voice.</p>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testimonial-author">Bridge180 Team</div>
+      <div class="testimonial-role">Client · Digital Marketing & Tech Blog</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote-mark">"</div>
+      <p class="testimonial-text">She writes across a wide range of topics without losing quality. Our readers love her content and engagement on those posts has been consistently high. Highly recommended.</p>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testimonial-author">SmashNegativity Blog</div>
+      <div class="testimonial-role">Client · Lifestyle & Multi-Niche Blog</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote-mark">"</div>
+      <p class="testimonial-text">Her social media management is top-notch. Praise handles our pages with professionalism and creativity. Our online presence has become far more consistent and engaging since she came on board.</p>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testimonial-author">Xycimedia</div>
+      <div class="testimonial-role">Client · Digital Marketing & Finance</div>
+    </div>
+  </div>
+  <div class="rating-banner">
+    <div class="rating-number">5.0</div>
+    <div class="rating-stars">
+      <span class="star" style="font-size:1.5rem">★</span><span class="star" style="font-size:1.5rem">★</span><span class="star" style="font-size:1.5rem">★</span><span class="star" style="font-size:1.5rem">★</span><span class="star" style="font-size:1.5rem">★</span>
+    </div>
+    <div class="rating-label">Overall Client Satisfaction · Based on all projects delivered</div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <p class="quote-text">"Great content doesn't just inform — it builds trust, creates connection, and turns audiences into loyal communities."</p>
+  <span class="quote-author">— Samuel Praise Nkechi</span>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-header">
+      <span class="section-label">Let's Work Together</span>
+      <h2 class="section-title">Ready to Tell<br><em style="font-style:italic; color:var(--terracotta)">Your Story?</em></h2>
+    </div>
+    <p class="contact-desc">Whether you need compelling articles, a consistent social media presence, or a thriving online community — I'm here and ready to help your brand grow. Let's start a conversation.</p>
+    <div class="contact-buttons">
+      <a href="https://wa.me/2348108145738" target="_blank" class="btn-whatsapp">💬 Chat on WhatsApp</a>
+      <a href="mailto:praisesamuel101@gmail.com" class="btn-primary">✉️ Send an Email</a>
+    </div>
+    <div class="contact-email-block">
+      <a href="mailto:praisesamuel101@gmail.com" class="contact-email-text">praisesamuel101@gmail.com</a>
+    </div>
+    <div class="contact-socials">
+      <a href="https://www.facebook.com/sam.praise.9041" target="_blank" class="social-link">📘 Facebook</a>
+      <a href="https://www.linkedin.com/in/praise-samuel-a6417b24a" target="_blank" class="social-link">💼 LinkedIn</a>
+    </div>
+    <p class="contact-note">Based in Nigeria · Available for remote work worldwide · Fast response guaranteed</p>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Samuel Praise Nkechi</span>
+  <span class="footer-copy">© 2026 · Content Writer · Social Media Strategist · Community Manager</span>
+</footer>
+
+</body>
+</html>
